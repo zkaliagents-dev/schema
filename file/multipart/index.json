@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MultipartContent",
+  "description": "复合类型内容",
+  "type": "object",
+  "required": [
+    "mimeType",
+    "content"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "mimeType": {
+      "type": "string",
+      "description": "复合媒体类型",
+      "enum": [
+        "multipart/form-data",
+        "multipart/mixed",
+        "multipart/alternative",
+        "multipart/related",
+        "multipart/digest",
+        "multipart/parallel",
+        "multipart/signed",
+        "multipart/encrypted",
+        "multipart/byteranges",
+        "multipart/report",
+        "multipart/multilingual",
+        "multipart/appledouble",
+        "multipart/header-set",
+        "multipart/voice-message",
+        "multipart/vnd.bint.med-plus",
+        "multipart/x-mixed-replace",
+        "multipart/example"
+      ],
+      "default": "multipart/form-data"
+    },
+    "content": {
+      "type": "string",
+      "description": "Base64 编码的完整复合内容（含边界分隔符）",
+      "contentEncoding": "base64"
+    },
+    "boundary": {
+      "type": "string",
+      "description": "片段分隔边界",
+      "minLength": 1
+    }
+  }
+}

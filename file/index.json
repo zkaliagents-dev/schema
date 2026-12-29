@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FileContent",
+  "description": "文件内容联合契约。mimeType 的顶层类型由 properties.mimeType.pattern 限定为 11 类白名单， 具体字段约束由 allOf 中对应的 if/then 分支校验；顶层类型未登记或子类型不在枚举内均校验失败。",
+  "type": "object",
+  "required": [
+    "mimeType",
+    "content"
+  ],
+  "properties": {
+    "mimeType": {
+      "$ref": "#/$defs/mimeType"
+    },
+    "content": {
+      "type": "string",
+      "description": "文件内容，文本为原文，二进制为 Base64"
+    }
+  },
+  "allOf": [
+    {
+      "description": "文本类型分支（text/*），content 为原文，允许声明字符编码",
+      "if": {
+        "properties": {
+          "mimeType": {
+            "$ref": "#/$defs/mimeType"
+          }
+        },
+        "required": [
+          "mimeType"
+        ]
+      },
+      "then": {
+        "$ref": "./text/index.json"
+      }
+    },
+    {
+      "description": "图片类型分支（image/*），content 为 Base64，可声明宽高",
+      "if": {
+        "properties": {
+          "mimeType": {
+            "$ref": "#/$defs/mimeType"
+          }
+        },
+        "required": [
+          "mimeType"
+        ]
+      },
+      "then": {
+        "$ref": "./Image/index.json"
+      }
+    },
+    {
+      "description": "应用与结构化数据分支（application/*），覆盖 JSON、YAML、PDF、Office、压缩包等",
+      "if": {
+        "properties": {
+          "mimeType": {
+            "pattern": "^application/"
+          }
+        },
+        "required": [
+          "mimeType"
+        ]
+      },
+      "then": {
+        "$ref": "./application/index.json"
+      }
+    },
+    {
+      "description": "音频类型分支（audio/*），content 为 Base64，可声明时长、采样率与声道数",
+      "if": {
+        "properties": {
+          "mimeType": {
+            "pattern": "^audio/"
+          }
+        },
+        "required": [
+          "mimeType"
+        ]
+      },
+      "then": {
+        "$ref": "./audio/index.json"
+      }
+    },
+    {
+      "description": "视频类型分支（video/*），content 为 Base64，可声明宽高、时长与帧率",
+      "if": {
+        "properties": {
+          "mimeType": {
+            "$ref": "#/$defs/mimeType"
+          }
+        },
+        "required": [
+          "mimeType"
+        ]
+      },
+      "then": {
+        "$ref": "./video/index.json"
+      }
+    },
+    {
+      "description": "字体类型分支（font/*），content 为 Base64，可声明字体族、样式与字重",
+      "if": {
+        "properties": {
+          "mimeType": {
+            "pattern": "^font/"
+          }
+        },
+        "required": [
+          "mimeType"
+        ]
+      },
+      "then": {
+        "$ref": "./font/index.json"
+      }
+    },
+    {
+      "description": "三维模型类型分支（model/*），content 为 Base64",
+      "if": {
+        "properties": {
+          "mimeType": {
+            "pattern": "^model/"
+          }
+        },
+        "required": [
+          "mimeType"
+        ]
+      },
+      "then": {
+        "$ref": "./model/index.json"
+      }
+    },
+    {
+      "description": "复合类型分支（multipart/*），content 为含边界分隔符的完整报文",
+      "if": {
+        "properties": {
+          "mimeType": {
+            "pattern": "^multipart/"
+          }
+        },
+        "required": [
+          "mimeType"
+        ]
+      },
+      "then": {
+        "$ref": "./multipart/index.json"
+      }
+    },
+    {
+      "description": "消息类型分支（message/*），content 为 Base64，可声明主题、收发件人与时间",
+      "if": {
+        "properties": {
+          "mimeType": {
+            "pattern": "^message/"
+          }
+        },
+        "required": [
+          "mimeType"
+        ]
+      },
+      "then": {
+        "$ref": "./message/index.json"
+      }
+    },
+    {
+      "description": "触觉反馈类型分支（haptics/*），content 为 Base64，可声明时长",
+      "if": {
+        "properties": {
+          "mimeType": {
+            "pattern": "^haptics/"
+          }
+        },
+        "required": [
+          "mimeType"
+        ]
+      },
+      "then": {
+        "$ref": "./haptics/index.json"
+      }
+    },
+    {
+      "description": "示例占位类型分支（example/*），仅用于规范示例，content 为示例原文",
+      "if": {
+        "properties": {
+          "mimeType": {
+            "pattern": "^example/"
+          }
+        },
+        "required": [
+          "mimeType"
+        ]
+      },
+      "then": {
+        "$ref": "./example/index.json"
+      }
+    }
+  ],
+  "$defs": {
+    "mimeType": {
+      "type": "string",
+      "description": "媒体类型，顶层类型限定为 11 类白名单，并决定后续校验分支",
+      "pattern": "^(text|image|application|audio|video|font|model|multipart|message|haptics|example)/"
+    }
+  }
+}

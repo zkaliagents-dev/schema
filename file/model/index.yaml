@@ -1,0 +1,30 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: ModelContent
+description: 三维模型类型内容
+type: object
+required:
+  - mimeType
+  - content
+additionalProperties: false
+
+properties:
+  mimeType:
+    type: string
+    description: 三维模型媒体类型
+    enum:
+      - model/gltf-binary           # glTF 二进制 .glb
+      - model/gltf+json             # glTF 文本 .gltf
+      - model/obj                   # Wavefront 模型 .obj
+      - model/mtl                   # Wavefront 材质 .mtl
+      - model/stl                   # STL 三角网格 .stl
+      - model/3mf                   # 3D 制造格式 .3mf
+      - model/step                  # STEP 产品模型 .stp .step
+      - model/iges                  # IGES .igs .iges
+      - model/vrml                  # VRML .wrl
+      - model/mesh                  # Mesh .msh
+    default: model/gltf-binary
+
+  content:
+    type: string
+    description: Base64 编码的三维模型内容
+    contentEncoding: base64

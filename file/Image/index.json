@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ImageContent",
+  "description": "图片类型内容",
+  "type": "object",
+  "required": [
+    "mimeType",
+    "content"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "mimeType": {
+      "type": "string",
+      "description": "图片媒体类型",
+      "enum": [
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "image/gif",
+        "image/svg+xml",
+        "image/avif",
+        "image/bmp",
+        "image/tiff",
+        "image/vnd.microsoft.icon",
+        "image/heic",
+        "image/heif",
+        "image/apng",
+        "image/jxl"
+      ],
+      "default": "image/png"
+    },
+    "content": {
+      "type": "string",
+      "description": "Base64 编码的图片内容",
+      "contentEncoding": "base64"
+    },
+    "width": {
+      "type": "integer",
+      "description": "图片宽度（像素）",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "description": "图片高度（像素）",
+      "minimum": 1
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FontContent",
+  "description": "字体类型内容",
+  "type": "object",
+  "required": [
+    "mimeType",
+    "content"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "mimeType": {
+      "type": "string",
+      "description": "字体媒体类型",
+      "enum": [
+        "font/woff2",
+        "font/woff",
+        "font/ttf",
+        "font/otf",
+        "font/sfnt",
+        "font/collection"
+      ],
+      "default": "font/woff2"
+    },
+    "content": {
+      "type": "string",
+      "description": "Base64 编码的字体内容",
+      "contentEncoding": "base64"
+    },
+    "fontFamily": {
+      "type": "string",
+      "description": "字体族名称",
+      "minLength": 1
+    },
+    "fontStyle": {
+      "type": "string",
+      "description": "字体样式",
+      "enum": [
+        "normal",
+        "italic",
+        "oblique"
+      ],
+      "default": "normal"
+    },
+    "fontWeight": {
+      "type": "integer",
+      "description": "字重（100–900）",
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}

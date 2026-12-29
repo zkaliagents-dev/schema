@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TextContent",
+  "description": "文本类型内容",
+  "type": "object",
+  "required": [
+    "mimeType",
+    "content"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "mimeType": {
+      "type": "string",
+      "description": "文本媒体类型",
+      "enum": [
+        "text/plain",
+        "text/markdown",
+        "text/html",
+        "text/css",
+        "text/javascript",
+        "text/xml",
+        "text/csv",
+        "text/rtf",
+        "text/uri-list",
+        "text/calendar",
+        "text/vcard",
+        "text/vtt",
+        "text/event-stream"
+      ],
+      "default": "text/plain"
+    },
+    "content": {
+      "type": "string",
+      "description": "文本内容"
+    },
+    "charset": {
+      "type": "string",
+      "description": "字符编码",
+      "default": "utf-8"
+    }
+  }
+}

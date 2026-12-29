@@ -1,0 +1,56 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: VideoContent
+description: 视频类型内容
+type: object
+required:
+  - mimeType
+  - content
+  - width
+  - height
+  - durationMs
+  - frameRate
+additionalProperties: false
+
+properties:
+  mimeType:
+    type: string
+    description: 视频媒体类型
+    enum:
+      - video/mp4                 # MP4 .mp4 .m4v
+      - video/webm                # WebM .webm
+      - video/ogg                 # Ogg 视频 .ogv
+      - video/quicktime           # QuickTime .mov
+      - video/x-msvideo           # AVI .avi
+      - video/mpeg                # MPEG .mpeg .mpg
+      - video/3gpp                # 3GPP .3gp
+      - video/mp2t                # MPEG-2 传输流 .ts
+      - video/h264                # H.264（RTP 负载）
+      - video/h265                # H.265（RTP 负载）
+      - video/av1                 # AV1（RTP 负载）
+      - video/3gpp2               # 3GPP2 视频 .3g2
+    default: video/mp4
+
+  content:
+    type: string
+    description: Base64 编码的视频内容
+    contentEncoding: base64
+
+  width:
+    type: integer
+    description: 视频宽度（像素）
+    minimum: 1
+
+  height:
+    type: integer
+    description: 视频高度（像素）
+    minimum: 1
+
+  durationMs:
+    type: integer
+    description: 视频时长（毫秒）
+    minimum: 0
+
+  frameRate:
+    type: number
+    description: 帧率（帧/秒）
+    exclusiveMinimum: 0

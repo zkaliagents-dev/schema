@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MessageContent",
+  "description": "消息类型内容",
+  "type": "object",
+  "required": [
+    "mimeType",
+    "content"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "mimeType": {
+      "type": "string",
+      "description": "消息媒体类型",
+      "enum": [
+        "message/rfc822",
+        "message/global",
+        "message/http",
+        "message/partial",
+        "message/external-body",
+        "message/delivery-status",
+        "message/disposition-notification",
+        "message/global-delivery-status"
+      ],
+      "default": "message/rfc822"
+    },
+    "content": {
+      "type": "string",
+      "description": "Base64 编码的完整消息内容",
+      "contentEncoding": "base64"
+    },
+    "subject": {
+      "type": "string",
+      "description": "消息主题",
+      "minLength": 1
+    },
+    "from": {
+      "type": "string",
+      "description": "发件地址",
+      "minLength": 1
+    },
+    "to": {
+      "type": "array",
+      "description": "收件地址列表",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "date": {
+      "type": "string",
+      "description": "消息时间（RFC 3339）",
+      "format": "date-time"
+    },
+    "messageId": {
+      "type": "string",
+      "description": "消息唯一标识",
+      "minLength": 1
+    }
+  }
+}

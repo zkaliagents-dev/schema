@@ -1,0 +1,20 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: ExampleContent
+description: 示例占位类型内容（example 顶层类型仅用于规范示例，无实际注册用途）
+type: object
+required:
+  - mimeType
+  - content
+additionalProperties: false
+
+properties:
+  mimeType:
+    type: string
+    description: 示例媒体类型
+    enum:
+      - example/example             # 占位示例类型
+    default: example/example
+
+  content:
+    type: string
+    description: 示例内容

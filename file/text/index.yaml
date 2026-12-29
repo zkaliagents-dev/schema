@@ -1,0 +1,38 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: TextContent
+description: 文本类型内容
+type: object
+required:
+  - mimeType
+  - content
+additionalProperties: false 
+
+properties:
+  mimeType:
+    type: string
+    description: 文本媒体类型
+    enum:
+      - text/plain                 # 纯文本 .txt .log
+      - text/markdown              # Markdown .md .markdown
+      - text/html                  # HTML .html .htm
+      - text/css                   # CSS .css
+      - text/javascript            # JavaScript .js .mjs
+      - text/xml                   # XML .xml
+      - text/csv                   # CSV .csv
+      - text/rtf                   # 富文本 .rtf
+      - text/uri-list              # URI 列表 .uri
+      - text/calendar              # 日历 .ics
+      - text/vcard                 # 联系人 .vcf
+      - text/vtt                   # 字幕 .vtt
+      - text/event-stream          # SSE 事件流
+    default: text/plain
+
+  content:
+    type: string
+    description: 文本内容
+
+  charset:
+    type: string
+    description: 字符编码
+    default: utf-8
+
