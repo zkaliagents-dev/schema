@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>服务申请 - Request Service</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 16px;
+      color: #1f2937;
+    }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input, select, textarea, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    #status { margin-top: 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>提交服务申请</h1>
+  <form id="serviceForm">
+    <div class="field">
+      <label for="name">联系人 / 名称</label>
+      <input id="name" name="name" type="text" required placeholder="例如：张三" />
+    </div>
+    <div class="field">
+      <label for="email">联系邮箱</label>
+      <input id="email" name="email" type="email" required placeholder="name@example.com" />
+    </div>
+    <div class="field">
+      <label for="serviceType">服务类型</label>
+      <select id="serviceType" name="serviceType" required>
+        <option value="">请选择</option>
+        <option value="consulting">技术咨询</option>
+        <option value="integration">接口 / 系统接入</option>
+        <option value="support">运维支持</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="details">需求描述</label>
+      <textarea id="details" name="details" rows="5" required placeholder="简述背景、期望时间和验收标准"></textarea>
+    </div>
+    <button id="submitBtn" type="submit">提交申请</button>
+    <div id="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <script>
+    const form = document.getElementById('serviceForm');
+    const btn = document.getElementById('submitBtn');
+    const statusEl = document.getElementById('status');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      statusEl.textContent = '正在提交...';
+
+      const payload = Object.fromEntries(new FormData(form).entries());
+
+      try {
+        const res = await fetch('/api/service-requests', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        statusEl.textContent = '提交成功，我们会尽快联系你。';
+        form.reset();
+      } catch (err) {
+        statusEl.textContent = `提交失败（${err.message}），请检查接口地址或稍后重试。`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
