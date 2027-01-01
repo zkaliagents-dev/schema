@@ -1,4 +1,5 @@
 $schema: https://json-schema.org/draft/2020-12/schema
+$id: https://schema.zkaliagent.com/common/file/Image/index.json
 title: ImageContent
 description: 图片类型内容
 type: object

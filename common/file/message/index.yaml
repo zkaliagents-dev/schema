@@ -1,4 +1,5 @@
 $schema: https://json-schema.org/draft/2020-12/schema
+$id: https://schema.zkaliagent.com/common/file/message/index.json
 title: MessageContent
 description: 消息类型内容
 type: object

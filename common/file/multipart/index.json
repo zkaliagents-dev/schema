@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.zkaliagent.com/common/file/multipart/index.json",
   "title": "MultipartContent",
   "description": "复合类型内容",
   "type": "object",

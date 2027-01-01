@@ -1,0 +1,25 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schema.zkaliagent.com/index.json",
+    "$vocabulary": {
+        "https://schema.zkaliagent.com/core": true,
+        "https://schema.zkaliagent.com/agents": true,
+        "https://schema.zkaliagent.com/common": true,
+        "https://schema.zkaliagent.com/agent": true,
+        "https://schema.zkaliagent.com/validation": true,
+        "https://schema.zkaliagent.com/meta-data": true,
+        "https://schema.zkaliagent.com/content": true
+    },
+    "$dynamicAnchor": "meta",
+
+    "title": "zkali schema meta-schema",
+    "allOf": [
+        {"$ref": "meta/core"},
+        {"$ref": "meta/agents"},
+        {"$ref": "meta/common"},
+        {"$ref": "meta/agent"},
+        {"$ref": "meta/validation"},
+        {"$ref": "meta/meta-data"},
+        {"$ref": "meta/content"}
+    ]
+}

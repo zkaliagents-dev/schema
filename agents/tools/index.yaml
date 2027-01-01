@@ -1,0 +1,152 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://schema.zkaliagent.com/agents/tools/index.yaml
+version: 1.0.0
+name: ToolType
+title: 工具类型
+description: 声明工具分类及其可用的工具列表。
+type: object
+required:
+  - name
+additionalProperties: false
+
+properties:
+  name:
+    title: 分类名称
+    description: 用于标识工具分类，支持中文名称。
+    type: string
+    minLength: 1
+    pattern: \S
+  title:
+    $ref: "#/$defs/DisplayTitle"
+  description:
+    $ref: "#/$defs/Description"
+  icons:
+    title: 分类图标
+    description: 工具分类使用的图标标识或地址。
+    type: string
+    minLength: 1
+    pattern: \S
+  tools:
+    title: 工具列表
+    description: 该分类下的工具。暂未配置工具时可省略或传入空数组。
+    type: array
+    items:
+      $ref: "#/$defs/Tool"
+
+$defs:
+
+  ToolName:
+    title: 工具名称
+    description: 调用工具时使用的标识。注册时需检查名称是否唯一。
+    type: string
+    minLength: 1
+    maxLength: 128
+    pattern: ^[A-Za-z0-9_.-]+$
+
+  DisplayTitle:
+    title: 显示名称
+    description: 面向用户展示的分类或工具名称。
+    type: string
+    minLength: 1
+    pattern: \S
+
+  Description:
+    title: 功能描述
+    description: 说明工具分类的用途或单个工具的功能及适用场景。
+    type: string
+    minLength: 1
+    pattern: \S
+
+  Tool:
+    title: 工具定义
+    description: 声明单个工具的调用名称、输入参数、结构化输出和行为提示。
+    type: object
+    required:
+      - name
+      - inputSchema
+    additionalProperties: false
+    properties:
+      name:
+        $ref: "#/$defs/ToolName"
+      title:
+        $ref: "#/$defs/DisplayTitle"
+      description:
+        $ref: "#/$defs/Description"
+      inputSchema:
+        title: 输入参数契约
+        description: 描述调用参数。无参数工具也需声明对象类型。
+        $ref: "#/$defs/SchemaObject"
+      outputSchema:
+        title: 结构化输出契约
+        description: 描述工具返回的结构化结果。
+        $ref: "#/$defs/SchemaObject"
+      annotations:
+        $ref: "#/$defs/ToolAnnotations"
+      _meta:
+        title: 扩展元数据
+        description: 供工具提供方和调用方约定的附加信息。
+        type: object
+
+  ToolAnnotations:
+    title: 工具行为提示
+    description: 描述工具的预期行为，不能替代调用时的权限检查。
+    type: object
+    additionalProperties: false
+    properties:
+      title:
+        $ref: "#/$defs/DisplayTitle"
+      readOnlyHint:
+        description: 工具是否只读取数据，不修改环境。
+        type: boolean
+      destructiveHint:
+        description: 工具是否可能删除或覆盖现有数据。
+        type: boolean
+      idempotentHint:
+        description: 使用相同参数重复调用是否不会产生额外影响。
+        type: boolean
+      openWorldHint:
+        description: 工具是否可能与开放的外部系统交互。
+        type: boolean
+
+  SchemaObject:
+    title: 对象类型契约
+    description: 输入和结构化输出使用的 JSON Schema，根类型必须显式声明为 object。
+    type: object
+    $ref: https://json-schema.org/draft/2020-12/schema
+    required:
+      - type
+    properties:
+      type:
+        const: object
+
+examples:
+  - name: File
+  - name: File
+    title: 文件工具
+    description: 浏览文件和目录。
+    icons: folder
+    tools:
+      - name: list_file_dir
+        title: 列出目录
+        description: 列出指定目录下的文件和子目录名称。
+        inputSchema:
+          type: object
+          properties:
+            path:
+              type: string
+              minLength: 1
+          required:
+            - path
+          additionalProperties: false
+        outputSchema:
+          type: object
+          properties:
+            entries:
+              type: array
+              items:
+                type: string
+          required:
+            - entries
+          additionalProperties: false
+        annotations:
+          readOnlyHint: true

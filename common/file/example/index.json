@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.zkaliagent.com/common/file/example/index.json",
   "title": "ExampleContent",
   "description": "示例占位类型内容（example 顶层类型仅用于规范示例，无实际注册用途）",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schema.zkaliagent.com/schema/output/index.json",
+  "$id": "https://schema.zkaliagent.com/agents/output/index.json",
   "version": "1.0.0",
   "name": "OutputContent",
   "title": "输出契约",
@@ -21,8 +21,8 @@
     },
     "outputMimeType": {
       "title": "输出媒体类型",
-      "$ref": "../file/index.json#/$defs/mimeType",
-      "description": "输出文件的媒体类型，复用 schema/file 的 11 类顶层白名单"
+      "$ref": "../../common/file/index.json#/$defs/mimeType",
+      "description": "输出文件的媒体类型，复用 common/file 的 11 类顶层白名单"
     },
     "outputContent": {
       "title": "输出内容要求",

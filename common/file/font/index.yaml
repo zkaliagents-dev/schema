@@ -1,4 +1,5 @@
 $schema: https://json-schema.org/draft/2020-12/schema
+$id: https://schema.zkaliagent.com/common/file/font/index.json
 title: FontContent
 description: 字体类型内容
 type: object

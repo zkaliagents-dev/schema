@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.zkaliagent.com/common/file/model/index.json",
   "title": "ModelContent",
   "description": "三维模型类型内容",
   "type": "object",

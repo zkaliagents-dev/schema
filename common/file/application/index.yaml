@@ -1,4 +1,5 @@
 $schema: https://json-schema.org/draft/2020-12/schema
+$id: https://schema.zkaliagent.com/common/file/application/index.json
 title: ApplicationContent
 description: 应用数据类型内容
 type: object
@@ -86,11 +87,6 @@ properties:
     type: integer
     description: 原始文件大小（字节）
     minimum: 0
-
-required:
-  - mimeType
-  - content
-  - encoding
 
 if:
   properties:
