@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.zkaliagent.com/schema/output/index.json",
+  "version": "1.0.0",
+  "name": "OutputContent",
+  "title": "输出契约",
+  "description": "输出契约：声明输出文件的路径、媒体类型与内容要求",
+  "type": "object",
+  "required": [
+    "outputPath",
+    "outputMimeType",
+    "outputContent"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "outputPath": {
+      "title": "输出路径",
+      "type": "string",
+      "description": "输出文件的目标路径（含文件名与扩展名）",
+      "minLength": 1
+    },
+    "outputMimeType": {
+      "title": "输出媒体类型",
+      "$ref": "../file/index.json#/$defs/mimeType",
+      "description": "输出文件的媒体类型，复用 schema/file 的 11 类顶层白名单"
+    },
+    "outputContent": {
+      "title": "输出内容要求",
+      "type": "string",
+      "description": "输出内容要求"
+    }
+  }
+}

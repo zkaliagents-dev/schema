@@ -1,0 +1,104 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: ApplicationContent
+description: 应用数据类型内容
+type: object
+required:
+  - mimeType
+  - content
+  - encoding
+additionalProperties: false
+
+properties:
+  mimeType:
+    type: string
+    description: 应用数据媒体类型
+    enum:
+      # 结构化数据
+      - application/json           # JSON .json
+      - application/schema+json    # JSON Schema .schema.json
+      - application/ld+json        # JSON-LD .jsonld
+      - application/geo+json       # GeoJSON .geojson
+      - application/yaml           # YAML .yaml .yml
+      - application/toml           # TOML .toml
+      - application/xml            # XML .xml
+      - application/sql            # SQL .sql
+      - application/cbor           # CBOR .cbor
+
+      # 文档
+      - application/pdf            # PDF .pdf
+      - application/rtf            # RTF .rtf
+      - application/epub+zip       # EPUB .epub
+      - application/msword         # Word .doc
+      - application/vnd.ms-excel   # Excel .xls
+      - application/vnd.ms-powerpoint # PowerPoint .ppt
+      - application/vnd.openxmlformats-officedocument.wordprocessingml.document # .docx
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet # .xlsx
+      - application/vnd.openxmlformats-officedocument.presentationml.presentation # .pptx
+
+      # 压缩与归档
+      - application/zip            # ZIP .zip
+      - application/gzip           # GZip .gz
+      - application/x-tar          # TAR .tar
+      - application/x-7z-compressed # 7-Zip .7z
+      - application/vnd.rar        # RAR .rar
+      - application/x-bzip2        # BZip2 .bz2
+      - application/x-xz           # XZ .xz
+      - application/zstd           # Zstandard .zst
+
+      # Web 与数据交换
+      - application/xhtml+xml      # XHTML .xhtml
+      - application/rss+xml        # RSS .rss
+      - application/atom+xml       # Atom .atom
+      - application/manifest+json  # Web Manifest .webmanifest
+      - application/x-www-form-urlencoded # URL 编码表单
+      - application/json-patch+json # JSON Patch
+      - application/merge-patch+json # JSON Merge Patch
+
+      # 二进制数据
+      - application/octet-stream   # 通用二进制 .bin
+      - application/wasm           # WebAssembly .wasm
+      - application/java-archive   # Java Archive .jar
+
+    default: application/octet-stream
+
+  content:
+    type: string
+    description: 原始文本内容或 Base64 编码的二进制内容
+
+  encoding:
+    type: string
+    description: 内容编码方式
+    enum:
+      - text
+      - base64
+
+  charset:
+    type: string
+    description: 文本字符编码
+    default: utf-8
+
+  filename:
+    type: string
+    description: 原始文件名称
+    minLength: 1
+
+  size:
+    type: integer
+    description: 原始文件大小（字节）
+    minimum: 0
+
+required:
+  - mimeType
+  - content
+  - encoding
+
+if:
+  properties:
+    encoding:
+      const: base64
+then:
+  properties:
+    content:
+      contentEncoding: base64
+    charset: false
+

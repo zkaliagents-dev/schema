@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ApplicationContent",
+  "description": "应用数据类型内容",
+  "type": "object",
+  "required": [
+    "mimeType",
+    "content",
+    "encoding"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "mimeType": {
+      "type": "string",
+      "description": "应用数据媒体类型",
+      "enum": [
+        "application/json",
+        "application/schema+json",
+        "application/ld+json",
+        "application/geo+json",
+        "application/yaml",
+        "application/toml",
+        "application/xml",
+        "application/sql",
+        "application/cbor",
+        "application/pdf",
+        "application/rtf",
+        "application/epub+zip",
+        "application/msword",
+        "application/vnd.ms-excel",
+        "application/vnd.ms-powerpoint",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "application/zip",
+        "application/gzip",
+        "application/x-tar",
+        "application/x-7z-compressed",
+        "application/vnd.rar",
+        "application/x-bzip2",
+        "application/x-xz",
+        "application/zstd",
+        "application/xhtml+xml",
+        "application/rss+xml",
+        "application/atom+xml",
+        "application/manifest+json",
+        "application/x-www-form-urlencoded",
+        "application/json-patch+json",
+        "application/merge-patch+json",
+        "application/octet-stream",
+        "application/wasm",
+        "application/java-archive"
+      ],
+      "default": "application/octet-stream"
+    },
+    "content": {
+      "type": "string",
+      "description": "原始文本内容或 Base64 编码的二进制内容"
+    },
+    "encoding": {
+      "type": "string",
+      "description": "内容编码方式",
+      "enum": [
+        "text",
+        "base64"
+      ]
+    },
+    "charset": {
+      "type": "string",
+      "description": "文本字符编码",
+      "default": "utf-8"
+    },
+    "filename": {
+      "type": "string",
+      "description": "原始文件名称",
+      "minLength": 1
+    },
+    "size": {
+      "type": "integer",
+      "description": "原始文件大小（字节）",
+      "minimum": 0
+    }
+  },
+  "if": {
+    "properties": {
+      "encoding": {
+        "const": "base64"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "content": {
+        "contentEncoding": "base64"
+      },
+      "charset": false
+    }
+  }
+}

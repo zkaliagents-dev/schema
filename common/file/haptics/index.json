@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HapticsContent",
+  "description": "触觉反馈类型内容",
+  "type": "object",
+  "required": [
+    "mimeType",
+    "content"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "mimeType": {
+      "type": "string",
+      "description": "触觉媒体类型",
+      "enum": [
+        "haptics/ivs",
+        "haptics/hjif",
+        "haptics/hmpg"
+      ],
+      "default": "haptics/ivs"
+    },
+    "content": {
+      "type": "string",
+      "description": "Base64 编码的触觉内容",
+      "contentEncoding": "base64"
+    },
+    "durationMs": {
+      "type": "integer",
+      "description": "触觉时长（毫秒）",
+      "minimum": 0
+    }
+  }
+}

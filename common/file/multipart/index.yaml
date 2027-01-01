@@ -1,0 +1,42 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: MultipartContent
+description: 复合类型内容
+type: object
+required:
+  - mimeType
+  - content
+additionalProperties: false
+
+properties:
+  mimeType:
+    type: string
+    description: 复合媒体类型
+    enum:
+      - multipart/form-data         # 表单上传
+      - multipart/mixed             # 混合独立片段
+      - multipart/alternative       # 等价内容多版本
+      - multipart/related           # 复合关联内容
+      - multipart/digest            # 消息摘要集合
+      - multipart/parallel          # 并行片段
+      - multipart/signed            # 签名复合体
+      - multipart/encrypted         # 加密复合体
+      - multipart/byteranges        # 分段字节范围响应
+      - multipart/report            # 报告消息（如 DSN）
+      - multipart/multilingual      # 多语言邮件
+      - multipart/appledouble       # AppleDouble 文件封装
+      - multipart/header-set        # 标头集合
+      - multipart/voice-message     # 语音消息
+      - multipart/vnd.bint.med-plus # BINT 医疗复合数据
+      - multipart/x-mixed-replace   # 连续替换前一部分的内容
+      - multipart/example           # 规范示例专用
+    default: multipart/form-data
+
+  content:
+    type: string
+    description: Base64 编码的完整复合内容（含边界分隔符）
+    contentEncoding: base64
+
+  boundary:
+    type: string
+    description: 片段分隔边界
+    minLength: 1

@@ -1,0 +1,56 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: MessageContent
+description: 消息类型内容
+type: object
+required:
+  - mimeType
+  - content
+additionalProperties: false
+
+properties:
+  mimeType:
+    type: string
+    description: 消息媒体类型
+    enum:
+      - message/rfc822             # 邮件消息 .eml
+      - message/global             # UTF-8 邮件消息 .eml
+      - message/http               # HTTP 报文
+      - message/partial            # 分段消息
+      - message/external-body      # 外部引用消息
+      - message/delivery-status    # 邮件投递状态
+      - message/disposition-notification # 邮件处理回执
+      - message/global-delivery-status   # 国际化邮件投递状态
+    default: message/rfc822
+
+  content:
+    type: string
+    description: Base64 编码的完整消息内容
+    contentEncoding: base64
+
+  subject:
+    type: string
+    description: 消息主题
+    minLength: 1
+
+  from:
+    type: string
+    description: 发件地址
+    minLength: 1
+
+  to:
+    type: array
+    description: 收件地址列表
+    minItems: 1
+    items:
+      type: string
+      minLength: 1
+
+  date:
+    type: string
+    description: 消息时间（RFC 3339）
+    format: date-time
+
+  messageId:
+    type: string
+    description: 消息唯一标识
+    minLength: 1

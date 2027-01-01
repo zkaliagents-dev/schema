@@ -1,0 +1,48 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://schema.zkaliagent.com/common/file/audio/index.json
+title: AudioContent
+description: 音频类型内容
+type: object
+required:
+  - mimeType
+  - content
+additionalProperties: false
+
+properties:
+  mimeType:
+    type: string
+    description: 音频媒体类型
+    enum:
+      - audio/mpeg                # MPEG 音频（含 MP3）.mp3
+      - audio/mp4                 # MP4 音频 .m4a
+      - audio/aac                 # AAC .aac
+      - audio/ogg                 # Ogg 音频 .ogg .oga .opus
+      - audio/wav                 # WAV .wav
+      - audio/flac                # FLAC 无损 .flac
+      - audio/webm                # WebM 音频 .weba
+      - audio/midi                # MIDI .mid .midi
+      - audio/amr                 # AMR 语音 .amr
+      - audio/opus                # Opus（RTP 负载）
+      - audio/3gpp                # 3GPP 音频 .3gp
+      - audio/3gpp2               # 3GPP2 音频 .3g2
+    default: audio/mpeg
+
+  content:
+    type: string
+    description: Base64 编码的音频内容
+    contentEncoding: base64
+
+  durationMs:
+    type: integer
+    description: 音频时长（毫秒）
+    minimum: 0
+
+  sampleRate:
+    type: integer
+    description: 采样率（Hz）
+    minimum: 1
+
+  channels:
+    type: integer
+    description: 声道数
+    minimum: 1

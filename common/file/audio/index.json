@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.zkaliagent.com/common/file/audio/index.json",
+  "title": "AudioContent",
+  "description": "音频类型内容",
+  "type": "object",
+  "required": [
+    "mimeType",
+    "content"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "mimeType": {
+      "type": "string",
+      "description": "音频媒体类型",
+      "enum": [
+        "audio/mpeg",
+        "audio/mp4",
+        "audio/aac",
+        "audio/ogg",
+        "audio/wav",
+        "audio/flac",
+        "audio/webm",
+        "audio/midi",
+        "audio/amr",
+        "audio/opus",
+        "audio/3gpp",
+        "audio/3gpp2"
+      ],
+      "default": "audio/mpeg"
+    },
+    "content": {
+      "type": "string",
+      "description": "Base64 编码的音频内容",
+      "contentEncoding": "base64"
+    },
+    "durationMs": {
+      "type": "integer",
+      "description": "音频时长（毫秒）",
+      "minimum": 0
+    },
+    "sampleRate": {
+      "type": "integer",
+      "description": "采样率（Hz）",
+      "minimum": 1
+    },
+    "channels": {
+      "type": "integer",
+      "description": "声道数",
+      "minimum": 1
+    }
+  }
+}
